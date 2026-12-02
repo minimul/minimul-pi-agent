@@ -1,0 +1,23 @@
+{
+  "providers": {
+    "openrouter": {
+      "modelOverrides": {
+        "google/gemini-4-neon": {
+          "maxTokens": 16384,
+          "compat": {
+            "openRouterRouting": {
+              "order": ["google-vertex", "google-ai-studio"],
+              "allow_fallbacks": true
+            }
+          }
+        },
+        "google/gemini-3.8-flash": {
+          "maxTokens": 16384
+        },
+        "openai/gpt-6.2-sol": {
+          "maxTokens": 16384
+        }
+      }
+    }
+  }
+}

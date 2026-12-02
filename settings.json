@@ -1,0 +1,50 @@
+{
+  "lastChangelogVersion": "1.7.0",
+  "defaultProvider": "openrouter",
+  "defaultModel": "google/gemini-4-neon",
+  "defaultThinkingLevel": "medium",
+  "compaction": {
+    "keepRecentTokens": 20000
+  },
+  "theme": "dark",
+  "tuiMode": "regular",
+  "externalEditor": "vim",
+  "showHardwareCursor": true,
+  "vimEditor": {
+    "textWidth": 72,
+    "cursorShape": true
+  },
+  "piVimMode": {
+    "leader": " ",
+    "cursor": {
+      "normal": "block",
+      "insert": "bar"
+    },
+    "keymap": {
+      "commands": {
+        "startSearch": [
+          "/"
+        ],
+        "showKeybindings": [
+          "<leader>k"
+        ]
+      }
+    },
+    "ui": {
+      "status": {
+        "items": [
+          "mode",
+          "pending",
+          "search",
+          "macro",
+          "cursorPosition",
+          "warnings"
+        ]
+      }
+    }
+  },
+  "packages": [
+    "npm:pi-vimmode",
+    "npm:@zigai/pi-prompt-history"
+  ]
+}

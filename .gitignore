@@ -1,0 +1,11 @@
+# Ignore everything unless explicitly allowlisted below.
+# Keep credentials, sessions, logs, and generated files out of Git.
+*
+
+!/.gitignore
+!/settings.json
+!/models.json
+
+# Allow only selected extensions, not the entire directory.
+!/extensions/
+!/extensions/context-guard.ts
