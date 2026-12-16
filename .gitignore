@@ -3,9 +3,11 @@
 *
 
 !/.gitignore
+!/AGENTS.md
 !/settings.json
 !/models.json
 
 # Allow only selected extensions, not the entire directory.
 !/extensions/
 !/extensions/context-guard.ts
+!/extensions/openrouter-key-status.ts

@@ -2,20 +2,140 @@
   "providers": {
     "openrouter": {
       "modelOverrides": {
-        "google/gemini-4-neon": {
+        "google/gemini-4-argon": {
           "maxTokens": 16384,
+          "samplingParams": {
+            "service_tier": "flex"
+          },
           "compat": {
             "openRouterRouting": {
-              "order": ["google-vertex", "google-ai-studio"],
+              "order": ["google-ai-studio/flex"],
+              "allow_fallbacks": true
+            }
+          }
+        },
+        "google/gemini-4-carbon": {
+          "maxTokens": 16384,
+          "samplingParams": {
+            "service_tier": "flex"
+          },
+          "compat": {
+            "openRouterRouting": {
+              "order": ["google-ai-studio/flex"],
+              "allow_fallbacks": true
+            }
+          }
+        },
+        "google/gemini-4-neon": {
+          "maxTokens": 16384,
+          "samplingParams": {
+            "service_tier": "flex"
+          },
+          "compat": {
+            "openRouterRouting": {
+              "order": ["google-ai-studio/flex"],
+              "allow_fallbacks": true
+            }
+          }
+        },
+        "google/gemini-4-hydrogen": {
+          "maxTokens": 16384,
+          "samplingParams": {
+            "service_tier": "flex"
+          },
+          "compat": {
+            "openRouterRouting": {
+              "order": ["google-ai-studio/flex"],
               "allow_fallbacks": true
             }
           }
         },
         "google/gemini-3.8-flash": {
-          "maxTokens": 16384
+          "maxTokens": 16384,
+          "samplingParams": {
+            "service_tier": "flex"
+          },
+          "compat": {
+            "openRouterRouting": {
+              "order": ["google-ai-studio/flex"],
+              "allow_fallbacks": true
+            }
+          }
         },
         "openai/gpt-6.2-sol": {
           "maxTokens": 16384
+        },
+        "openai/gpt-6.1-sol": {
+          "maxTokens": 16384,
+          "samplingParams": {
+            "service_tier": "flex"
+          },
+          "compat": {
+            "openRouterRouting": {
+              "order": ["openai/flex"],
+              "allow_fallbacks": true
+            }
+          }
+        },
+        "openai/gpt-6.1-sol-pro": {
+          "maxTokens": 16384,
+          "samplingParams": {
+            "service_tier": "flex"
+          },
+          "compat": {
+            "openRouterRouting": {
+              "order": ["openai/flex"],
+              "allow_fallbacks": true
+            }
+          }
+        },
+        "openai/gpt-6.1-terra": {
+          "maxTokens": 16384,
+          "samplingParams": {
+            "service_tier": "flex"
+          },
+          "compat": {
+            "openRouterRouting": {
+              "order": ["openai/flex"],
+              "allow_fallbacks": true
+            }
+          }
+        },
+        "openai/gpt-6.1-terra-pro": {
+          "maxTokens": 16384,
+          "samplingParams": {
+            "service_tier": "flex"
+          },
+          "compat": {
+            "openRouterRouting": {
+              "order": ["openai/flex"],
+              "allow_fallbacks": true
+            }
+          }
+        },
+        "openai/gpt-6-astra": {
+          "maxTokens": 16384,
+          "samplingParams": {
+            "service_tier": "flex"
+          },
+          "compat": {
+            "openRouterRouting": {
+              "order": ["openai/flex"],
+              "allow_fallbacks": true
+            }
+          }
+        },
+        "openai/gpt-6-luna": {
+          "maxTokens": 16384,
+          "samplingParams": {
+            "service_tier": "flex"
+          },
+          "compat": {
+            "openRouterRouting": {
+              "order": ["openai/flex"],
+              "allow_fallbacks": true
+            }
+          }
         }
       }
     }

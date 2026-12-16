@@ -1,13 +1,19 @@
 {
-  "lastChangelogVersion": "1.7.0",
+  "lastChangelogVersion": "1.10.0",
   "defaultProvider": "openrouter",
   "defaultModel": "google/gemini-4-neon",
   "defaultThinkingLevel": "medium",
+  "defaultTools": ["+codemode"],
+  "extensions": ["-extensions/context-guard.ts"],
   "compaction": {
     "keepRecentTokens": 20000
   },
   "theme": "dark",
   "tuiMode": "regular",
+  "outputPad": 0,
+  "markdown": {
+    "codeBlockIndent": ""
+  },
   "externalEditor": "vim",
   "showHardwareCursor": true,
   "vimEditor": {
