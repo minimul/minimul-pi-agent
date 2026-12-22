@@ -1,15 +1,36 @@
 {
-  "lastChangelogVersion": "1.10.0",
+  "lastChangelogVersion": "1.11.0",
   "defaultProvider": "openrouter",
+  "enabledModels": [
+    "openrouter/google/gemini-helium:floor",
+    "openrouter/deepseek/deepseek-v4.1-flash-1214:floor",
+    "openrouter/google/gemini-helium",
+    "openrouter/deepseek/deepseek-v4.1-flash-1214",
+    "openrouter/google/gemini-4-carbon",
+    "openrouter/google/gemini-4-neon",
+    "openrouter/google/gemini-4-hydrogen",
+    "openrouter/google/gemini-3.8-flash",
+    "openrouter/openai/gpt-6.1-sol",
+    "openrouter/openai/gpt-6.1-sol-pro",
+    "openrouter/openai/gpt-6.1-terra",
+    "openrouter/openai/gpt-6.1-terra-pro",
+    "openrouter/openai/gpt-6-astra",
+    "openrouter/openai/gpt-6-luna"
+  ],
   "defaultModel": "google/gemini-4-neon",
   "defaultThinkingLevel": "medium",
-  "defaultTools": ["+codemode"],
-  "extensions": ["-extensions/context-guard.ts"],
+  "defaultTools": [
+    "+codemode"
+  ],
+  "extensions": [
+    "-extensions/context-guard.ts"
+  ],
   "compaction": {
     "keepRecentTokens": 20000
   },
   "theme": "dark",
   "tuiMode": "regular",
+  "quietStartup": "header",
   "outputPad": 0,
   "markdown": {
     "codeBlockIndent": ""

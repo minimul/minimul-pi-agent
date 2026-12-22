@@ -1,0 +1,114 @@
+#!/usr/bin/env ruby
+require "json"
+require "net/http"
+require "time"
+require "uri"
+
+API = "https://openrouter.ai/api/v1"
+
+def get_json(url)
+  uri = URI.parse(url)
+  res = Net::HTTP.start(uri.host, uri.port, use_ssl: true) { |h| h.get(uri.request_uri) }
+  raise "HTTP #{res.code}" unless res.is_a?(Net::HTTPSuccess)
+
+  JSON.parse(res.body)
+end
+
+def per_m(v)
+  v ? v.to_f * 1_000_000 : nil
+end
+
+def strict_flex?(entry)
+  r = entry.dig("compat", "openRouterRouting") || {}
+  order = r["order"] || []
+  entry.dig("samplingParams", "service_tier") == "flex" &&
+    r["allow_fallbacks"] == false &&
+    !order.empty? &&
+    order.all? { |s| s.include?("/flex") }
+end
+
+models = get_json("#{API}/models")["data"].reject { |m| m["id"].include?(":") }
+queue = Queue.new
+models.each { |m| queue << m }
+
+results = Array.new(16) do
+  # OpenRouter has no bulk endpoints API; fetch ~360 model endpoints concurrently with stdlib threads.
+  # Each thread collects local results and merges via map(&:value) to avoid shared-state locking.
+  Thread.new do
+    t_live = {}
+    t_errors = []
+    while (m = queue.pop(true) rescue nil)
+      begin
+        eps = get_json("#{API}/models/#{m["id"]}/endpoints").dig("data", "endpoints") || []
+        flex = eps.select { |e| e["service_tier"] == "flex" || e["tag"].to_s.include?("/flex") }
+        next if flex.empty?
+
+        std = eps.select { |e| e["service_tier"].nil? || e["service_tier"] == "default" }
+        cheapest = std.min_by { |e| (per_m(e.dig("pricing", "prompt")) || 1e9) + (per_m(e.dig("pricing", "completion")) || 1e9) }
+        cp, cc = cheapest && per_m(cheapest.dig("pricing", "prompt")), cheapest && per_m(cheapest.dig("pricing", "completion"))
+
+        t_live[m["id"]] = {
+          created: m["created"] || 0,
+          date: m["created"] ? Time.at(m["created"]).utc.strftime("%Y-%m-%d") : nil,
+          flex: flex.map do |e|
+            fp, fc = per_m(e.dig("pricing", "prompt")), per_m(e.dig("pricing", "completion"))
+            {
+              tag: e["tag"],
+              provider: e["provider_name"],
+              prompt_per_m: fp,
+              completion_per_m: fc,
+              cache_read_per_m: per_m(e.dig("pricing", "input_cache_read")),
+              cheapest_std_tag: cheapest&.dig("tag"),
+              cheapest_std_prompt_per_m: cp,
+              cheapest_std_completion_per_m: cc,
+              beats_all_std: !cp || !cc || (fp <= cp && fc <= cc)
+            }
+          end
+        }
+      rescue => e
+        t_errors << { id: m["id"], error: e.message }
+      end
+    end
+    [t_live, t_errors]
+  end
+end.map(&:value)
+
+live = results.map(&:first).reduce({}, :merge)
+errors = results.flat_map(&:last)
+
+models_path = File.join(ENV.fetch("PI_CODING_AGENT_DIR", File.expand_path("~/.pi/agent")), "models.json")
+or_cfg = File.exist?(models_path) ? (JSON.parse(File.read(models_path)).dig("providers", "openrouter") || {}) : {}
+overrides = or_cfg["modelOverrides"] || {}
+custom = or_cfg["models"] || []
+
+stale = []
+non_strict = []
+
+overrides.each do |id, entry|
+  non_strict << id unless strict_flex?(entry)
+  order = entry.dig("compat", "openRouterRouting", "order") || []
+  tags = live.dig(id, :flex)&.map { |e| e[:tag] } || []
+  stale << { id: id, configured: order, live: tags } if (order & tags).empty?
+end
+
+custom.each do |entry|
+  id = entry["id"]
+  non_strict << id unless strict_flex?(entry)
+  order = entry.dig("compat", "openRouterRouting", "order") || []
+  tags = live.dig(id.split(":", 2).first, :flex)&.map { |e| e[:tag] } || []
+  stale << { id: id, configured: order, live: tags } if (order & tags).empty?
+end
+
+new_deals = live.reject { |id, _| overrides.key?(id) }
+  .sort_by { |_, v| -v[:created] }
+  .flat_map { |id, v| v[:flex].map { |e| e.merge(id: id, date: v[:date]) } }
+
+puts JSON.pretty_generate(
+  checked_at_utc: Time.now.utc.iso8601,
+  scanned: models.size - errors.size,
+  live_flex_models: live.size,
+  stale_routes: stale,
+  non_strict_entries: non_strict,
+  new_flex_deals: new_deals,
+  errors: errors
+)

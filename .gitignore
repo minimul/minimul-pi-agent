@@ -11,3 +11,12 @@
 !/extensions/
 !/extensions/context-guard.ts
 !/extensions/openrouter-key-status.ts
+
+# Allow prompt templates.
+!/prompts/
+!/prompts/*.md
+
+# Allow only selected scripts in bin/ (exclude prebuilt binaries like fd, rg).
+!/bin/
+!/bin/check-openrouter-flex
+
