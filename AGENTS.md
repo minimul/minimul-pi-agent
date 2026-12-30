@@ -13,3 +13,11 @@
 - Keep full logs available and report their paths when returning summaries.
 - Batch independent reads freely. Execute dependent edits sequentially,
   checking each result before proceeding.
+
+## Markdown Tables
+
+When writing Markdown tables (in docs, plans, or reports), always use **column-aligned GFM pipe tables**:
+- Include leading and trailing `|` pipes on every row.
+- Pad cells and header separator dashes (`---` / `---:`) so all vertical `|` dividers line up cleanly across every row in plain text.
+- Right-align numeric columns (`---:`) and left-align text columns (`---`).
+- Do not use unaligned pipe tables, bare Pandoc `+---+---+` grid tables, or fenced ASCII/Unicode box-drawing tables unless explicitly requested.

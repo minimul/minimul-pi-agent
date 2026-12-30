@@ -7,14 +7,11 @@
 !/settings.json
 !/models.json
 
-# Allow only selected extensions, not the entire directory.
+# Allow everything in extensions/ and prompts/.
 !/extensions/
-!/extensions/context-guard.ts
-!/extensions/openrouter-key-status.ts
-
-# Allow prompt templates.
+!/extensions/**
 !/prompts/
-!/prompts/*.md
+!/prompts/**
 
 # Allow only selected scripts in bin/ (exclude prebuilt binaries like fd, rg).
 !/bin/
