@@ -13,6 +13,10 @@
 - Keep full logs available and report their paths when returning summaries.
 - Batch independent reads freely. Execute dependent edits sequentially,
   checking each result before proceeding.
+- Always ask the user for explicit confirmation before calling any
+  SerpApi tool (`mcp__serpapi__*` or SerpApi HTTP endpoints) unless the
+  user explicitly requested using SerpApi in the current message. State
+  the planned queries and approximate number of requests before running.
 
 ## Markdown Tables
 
