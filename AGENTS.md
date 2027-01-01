@@ -18,6 +18,12 @@
   user explicitly requested using SerpApi in the current message. State
   the planned queries and approximate number of requests before running.
 
+## Code
+
+- Follow YAGNI principles. Write the smallest code that does what was asked.
+- Do not add input validation, configuration options, or error handling the prompt did not ask for.
+- Never add code comments.
+
 ## Markdown Tables
 
 When writing Markdown tables (in docs, plans, or reports), always use **column-aligned GFM pipe tables**:
