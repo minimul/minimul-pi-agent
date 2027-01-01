@@ -1,0 +1,12 @@
+{
+  "$schema": "https://pi.dev/schemas/mcp.schema.json",
+  "mcpServers": {
+    "serpapi": {
+      "url": "https://mcp.serpapi.com/mcp",
+      "headers": {
+        "Authorization": "!printf 'Bearer %s' \"$(tr -d '\\r\\n' < \"$HOME/.pi/agent/serpapi-key\")\""
+      },
+      "description": "Search Google, Google Maps, reviews, and news via SerpApi"
+    }
+  }
+}
